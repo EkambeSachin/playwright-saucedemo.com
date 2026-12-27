@@ -1,0 +1,19 @@
+const {expect} = require("@playwright/test");
+exports.checkoutComplet = class checkoutComplet{
+    constructor(page){
+        this.page = page;
+        this.completHeader = page.getByText("Thank you for your order!");
+        this.deliveryMsg = page.getByText("Your order has been dispatched, and will arrive just as fast as the pony can get there!");
+        this.backButton = page.getByRole('button', {name:'Back Home'});
+    }
+
+    async validatecheckoutCompletePage(header, deliverycompleted){
+    await expect(this.completHeader).toBeVisible();
+    await expect(this.deliveryMsg).toBeVisible();
+}
+
+    async clickBackButton(){
+        await expect(this.backButton).toBeEnabled();
+        await this.backButton.click()
+    }
+}
